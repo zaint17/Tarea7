@@ -1,0 +1,72 @@
+<div class="my-task">
+
+  <div class="header">
+    <h1>My Task</h1>
+    <input type="text" placeholder="Search or type a command" />
+  </div>
+
+  <!-- Recommended categories -->
+  <div class="recommended">
+    <h3>Recommended Categories</h3>
+
+    <div class="grid">
+      <div class="card" *ngFor="let item of recommended">
+        <span class="icon">{{ item.icon }}</span>
+        <span class="label">{{ item.label }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TODO section -->
+  <div class="section">
+    <h3>TODO</h3>
+
+    <div class="task-card" *ngFor="let t of todo">
+      <div class="row">
+        <h4>{{ t.title }}</h4>
+        <span class="category">{{ t.category }}</span>
+      </div>
+
+      <div class="info">
+        <span>💬 {{ t.comments }}</span>
+        <span>📎 {{ t.files }}</span>
+
+        <span class="tag status">{{ t.status }}</span>
+        <span class="tag priority {{ t.priority.toLowerCase() }}">{{ t.priority }}</span>
+
+        <span class="days">{{ t.daysLeft }} Days left</span>
+
+        <div class="progress">
+          <div class="bar" [style.width.%]="t.progress"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVE PROJECTS -->
+  <div class="section">
+    <h3>Active Projects</h3>
+
+    <div class="task-card" *ngFor="let p of projects">
+      <div class="row">
+        <h4>{{ p.title }}</h4>
+        <span class="category">{{ p.category }}</span>
+      </div>
+
+      <div class="info">
+        <span>💬 {{ p.comments }}</span>
+        <span>📎 {{ p.files }}</span>
+
+        <span class="tag status">{{ p.status }}</span>
+        <span class="tag priority {{ p.priority.toLowerCase() }}">{{ p.priority }}</span>
+
+        <span class="days">{{ p.daysLeft }} Days left</span>
+
+        <div class="progress">
+          <div class="bar" [style.width.%]="p.progress"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
